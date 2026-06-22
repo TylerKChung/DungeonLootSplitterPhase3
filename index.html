@@ -111,4 +111,19 @@
 
     </body>
 
+    <!--
+    Reflection:
+    - The state is saved through the saveState() function which stores the loot and partySize in the localstorage with the STORAGE_KEY.
+      The state is restored through the restoreState() function, which retrieves the saved data, validates it, and restores the application state.
+    - updateUI() must be called after the restoration so the interface displays the restored data. if updateUI() runs before restoration, the page
+      would render the default state instead of the saved state.
+    - JSON.stringify() converts the application state object into a text format that can be stored in local storage.
+      JSON.parse() converts that text back into a JavaScript object so the application can restore the saved state.
+    - While debugging, I set a breakpoint inside restoreState() and inspected the parsed data before updateUI() executed. Stepping through the code
+      showed that the loot array and party size were restored first, then updateUI() rendered the restored values on the page.
+    - This phase supported several course outcomes. I combined HTML, CSS, and JavaScript to create a dynamic web application that accepts user input,
+      updates content responsively, and now persists state across page reloads. This phase also required demonstrating setting breakpoints to inspect 
+      variables and step through code execution for debugging.
+    -->
+
 </html>
