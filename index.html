@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <!-- Required meta tags -->
+        <meta charset="utf-8">
+        <meta name="author" content="Tyler">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Dungeon Loot Splitter</title>
+        <link href="css/style.css" rel="stylesheet" type="text/css">
+    
+    </head>
+
+    <body>
+
+        <header>
+            <h1>Dungeon Loot Splitter</h1>
+        </header>
+
+        <main>
+
+            <section class="panel">
+                <h2>Party Setup</h2>
+
+                <label>Number of Party Members:</label>
+                <input type="number" id="partySize" min="1" step="1" value="1">
+            </section>
+
+            <section class="panel">
+                <h2>Add Loot</h2>
+
+                <label>Loot Name:</label>
+                <input type="text" id="lootName">
+
+                <label>Loot Value:</label>
+                <input type="number" id="lootValue" min="0" step="0.01">
+
+                <label>Loot Quantity:</label>
+                <input type="number" id="lootQuantity" min="1" step="1">
+
+                <button id="addLoot">Add Loot</button>
+
+                <p id="messageAdd"></p>
+            </section>
+
+            <section class="panel">
+                <h2>Loot List</h2>
+
+                <div id="noLootMessage">No loot added.</div>
+
+                <div class="loot-table">
+                    <div class="loot-header">Name</div>
+                    <div class="loot-header">Value</div>
+                    <div class="loot-header">Quantity</div>
+                    <div class="loot-header">Remove</div>
+
+                    <div id="lootRows"></div>
+                </div>
+
+                <div class="total-row">
+                    Total Loot: $<span id="totalLoot">0.00</span>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2>Split Loot</h2>
+
+                <button id="splitLoot">Split Loot</button>
+                <button id="resetAll">Reset All</button>
+
+                <p id="totalLootSplit"></p>
+
+                <p id="lootPerMember"></p>
+
+                <p id="messageSplit"></p>
+            </section>
+
+            <section class="panel reflection">
+                <h2>Logic Explanation</h2>
+                <p>
+                    The Dungeon Loot Splitter is an event-driven JavaScript program that manages loot items, calculates
+                    total value, applies tax, and splits rewards among party members.
+                    <br><br>
+
+                    When loot is added, the addLoot() function takes the input values, validates them, assigns a random 
+                    rarity, and stores the item in an array. The display is then updated using updateUI().
+                    <br><br>
+
+                    The updateUI() function acts as the central render system. It loops through the loot array, builds
+                    DOM elements for each item, and updates the loot table dynamically. It also calculates the total value and
+                    applies guild tax using guildTax().
+                    <br><br>
+
+                    The no-loot message is shown or hidden using a CSS hidden class, and Split button is enabled only
+                    when a valid party size is entered and loot exists.
+                    <br><br>
+
+                    The removeLoot() function removes items from the array using splice() and re-renders the UI. The split
+                    functionality is handled through UI state updates, calculating each member's share based on the taxed total.
+                    <br><br>
+
+                    Overall, the program uses arrays, functions, loops, conditionals, DOM manipulation, and state based rendering
+                    to create an interactive loot system.
+                </p>
+
+            </section>
+
+        </main>
+
+        <script src="js/script.js"></script>
+
+    </body>
+
+</html>
